@@ -71,15 +71,53 @@
                 @apply px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800;
             }
         }
+
+        /* 动态背景圆圈样式 */
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .circle-yellow {
+            background: radial-gradient(circle, rgba(252,211,77,0.8) 0%, rgba(251,191,36,0.6) 100%);
+            box-shadow: 0 0 20px rgba(251,191,36,0.4);
+        }
+        
+        .circle-green {
+            background: radial-gradient(circle, rgba(74,222,128,0.8) 0%, rgba(34,197,94,0.6) 100%);
+            box-shadow: 0 0 20px rgba(34,197,94,0.4);
+        }
+        
+        .circle-red {
+            background: radial-gradient(circle, rgba(252,165,165,0.8) 0%, rgba(239,68,68,0.6) 100%);
+            box-shadow: 0 0 20px rgba(239,68,68,0.4);
+        }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen">
-    <div class="container mx-auto px-4 py-8">
+<body class="bg-gray-50 min-h-screen relative">
+    <div class="container mx-auto px-4 py-8 relative z-10">
         <!-- 标题区域 -->
-        <header class="text-center mb-8">
+        <header class="text-center mb-6">
             <h1 class="text-4xl font-bold text-primary mb-2">报名系统</h1>
             <p class="text-xl text-gray-600">派生态生态招募股东报名</p>
         </header>
+
+        <!-- 操作按钮区域 -->
+        <section class="mb-6 space-y-4">
+            <div class="text-center">
+                <button id="registerBtn" class="btn-primary text-xl px-12 py-4 w-full max-w-md">
+                    <i class="fa fa-user-plus mr-2"></i> 点我报名
+                </button>
+            </div>
+            <div class="text-center">
+                <button id="adminBtn" class="btn-outline text-lg px-8 py-3 w-full max-w-md">
+                    <i class="fa fa-lock mr-1"></i> 管理员后台管理
+                </button>
+            </div>
+        </section>
 
         <!-- 数据表格区域 -->
         <section class="bg-white rounded-lg shadow-card p-4 mb-8">
@@ -116,20 +154,6 @@
                 </button>
             </div>
         </section>
-
-        <!-- 操作按钮区域 -->
-        <section class="text-center mb-8">
-            <button id="registerBtn" class="btn-primary text-lg px-10 py-3">
-                <i class="fa fa-user-plus mr-2"></i> 点我报名
-            </button>
-        </section>
-
-        <!-- 管理员入口 -->
-        <footer class="text-center">
-            <button id="adminBtn" class="text-primary hover:text-secondary transition-all-300">
-                <i class="fa fa-lock mr-1"></i> 管理员后台管理
-            </button>
-        </footer>
     </div>
 
     <!-- 报名弹窗 -->
@@ -161,7 +185,7 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">5. 转账方式</label>
                             <div class="space-y-2">
                                 <div class="flex items-center">
-                                    <input type="radio" id="transfer-mainnet" name="transferMethod" value="mainnet" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <input type="radio" id="transfer-mainnet" name="transferMethod" value="mainnet" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked="">
                                     <label for="transfer-mainnet" class="ml-2 block text-sm text-gray-700">主网PI钱包转账</label>
                                 </div>
                                 <div class="flex items-center">
@@ -217,7 +241,7 @@
 
     <!-- 管理员后台 -->
     <div id="adminPanel" class="fixed inset-0 bg-white z-50 hidden">
-        <div class="container mx-auto px-4 py-8">
+        <div class="container mx-auto px-4 py-8 relative z-10">
             <header class="flex justify-between items-center mb-8">
                 <h2 class="text-2xl font-bold text-primary">管理员后台</h2>
                 <div class="flex space-x-3">
@@ -269,6 +293,67 @@
         </div>
     </div>
 
+    <!-- 编辑弹窗 -->
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-modal w-full mx-4 max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 text-center">编辑报名信息</h3>
+            </div>
+            <div class="overflow-y-auto p-6 flex-grow">
+                <form id="editForm">
+                    <input type="hidden" id="editId" name="editId">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="editName" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                            <input type="text" id="editName" name="editName" class="input-field" required="">
+                        </div>
+                        <div>
+                            <label for="editPhone" class="block text-sm font-medium text-gray-700 mb-1">手机号</label>
+                            <input type="tel" id="editPhone" name="editPhone" class="input-field" required="" pattern="[0-9]{11}">
+                        </div>
+                        <div>
+                            <label for="editShares" class="block text-sm font-medium text-gray-700 mb-1">股份</label>
+                            <input type="number" id="editShares" name="editShares" class="input-field" required="" min="1">
+                        </div>
+                        <div>
+                            <label for="editRegisterTime" class="block text-sm font-medium text-gray-700 mb-1">登记时间</label>
+                            <input type="datetime-local" id="editRegisterTime" name="editRegisterTime" class="input-field" required="">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">转账方式</label>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <input type="radio" id="editTransfer-mainnet" name="editTransferMethod" value="mainnet" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="editTransfer-mainnet" class="ml-2 block text-sm text-gray-700">主网PI钱包转账</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="editTransfer-exchange" name="editTransferMethod" value="exchange" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="editTransfer-exchange" class="ml-2 block text-sm text-gray-700">交易所入股</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" id="editTransfer-uid" name="editTransferMethod" value="uid" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="editTransfer-uid" class="ml-2 block text-sm text-gray-700">UID入股</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="editAddress" class="block text-sm font-medium text-gray-700 mb-1">家庭住址</label>
+                            <input type="text" id="editAddress" name="editAddress" class="input-field" required="">
+                        </div>
+                        <div>
+                            <label for="editReferrer" class="block text-sm font-medium text-gray-700 mb-1">推荐人</label>
+                            <input type="text" id="editReferrer" name="editReferrer" class="input-field">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-between">
+                <button type="button" id="cancelEdit" class="btn-outline">取消</button>
+                <button type="button" id="saveEdit" class="btn-primary">保存修改</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 提示消息 -->
     <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
         <span id="toastMessage"></span>
@@ -307,6 +392,7 @@
         const registerModal = document.getElementById('registerModal');
         const registerForm = document.getElementById('registerForm');
         const cancelRegisterBtn = document.getElementById('cancelRegister');
+        const submitRegisterBtn = document.getElementById('submitRegister');
         const adminBtn = document.getElementById('adminBtn');
         const adminLoginModal = document.getElementById('adminLoginModal');
         const adminLoginForm = document.getElementById('adminLoginForm');
@@ -323,6 +409,7 @@
             renderTable();
             updatePagination();
             setupEventListeners();
+            createFloatingCircles();
         });
 
         // 渲染表格
@@ -513,7 +600,9 @@
                     <td class="table-cell"><span class="${statusClass}">${statusText}</span></td>
                     <td class="table-cell">${referralBonus}</td>
                     <td class="table-cell">
-                        <div class="flex space-x-2">
+                        <div class="flex space-x-1">
+                            <button class="px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-all-300" 
+                                onclick="editRegistration(${reg.id})">编辑</button>
                             <button class="px-2 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600 transition-all-300 ${reg.status === 'approved' ? 'opacity-50 cursor-not-allowed' : ''}" 
                                 ${reg.status === 'approved' ? 'disabled' : ''}
                                 onclick="updateStatus(${reg.id}, 'approved')">通过</button>
@@ -536,7 +625,49 @@
                 saveData(); // 保存数据到localStorage
                 renderAdminTable();
                 renderRelationshipGraph();
+                renderTable(); // 同时更新前端表格
+                updatePagination();
                 showToast('状态更新成功！');
+                
+                // 播放音效
+                playSound('success');
+            }
+        }
+
+        // 编辑报名信息
+        function editRegistration(id) {
+            const index = registrations.findIndex(reg => reg.id === id);
+            if (index !== -1) {
+                const reg = registrations[index];
+                
+                // 填充表单数据
+                document.getElementById('editId').value = reg.id;
+                document.getElementById('editName').value = reg.name;
+                document.getElementById('editPhone').value = reg.phone;
+                document.getElementById('editShares').value = reg.shares;
+                
+                // 格式化日期时间为datetime-local格式
+                const date = new Date(reg.registerTime);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                document.getElementById('editRegisterTime').value = `${year}-${month}-${day}T${hours}:${minutes}`;
+                
+                // 设置转账方式
+                document.querySelectorAll('input[name="editTransferMethod"]').forEach(radio => {
+                    radio.checked = radio.value === reg.transferMethod;
+                });
+                
+                document.getElementById('editAddress').value = reg.address;
+                document.getElementById('editReferrer').value = reg.referrer || '';
+                
+                // 显示编辑弹窗
+                document.getElementById('editModal').classList.remove('hidden');
+                
+                // 播放音效
+                playSound('click');
             }
         }
 
@@ -550,7 +681,30 @@
                 renderAdminTable();
                 renderRelationshipGraph();
                 showToast('所有数据已清除！', 'warning');
+                
+                // 播放音效
+                playSound('warning');
             }
+        }
+
+        // 播放音效
+        function playSound(type) {
+            let audio;
+            switch(type) {
+                case 'click':
+                    audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+                    break;
+                case 'success':
+                    audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+                    break;
+                case 'warning':
+                    audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+                    break;
+                default:
+                    audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+            }
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log('Audio play failed:', e));
         }
 
         // 渲染关系图
@@ -808,10 +962,120 @@
             });
         }
 
+        // 创建浮动圆圈
+        function createFloatingCircles() {
+            const colors = ['yellow', 'green', 'red'];
+            const circleCount = 3; // 每种颜色3个圆圈
+            
+            colors.forEach(color => {
+                for (let i = 0; i < circleCount; i++) {
+                    createCircle(color);
+                }
+            });
+        }
+        
+        // 创建单个圆圈
+        function createCircle(color) {
+            const circle = document.createElement('div');
+            circle.className = `floating-circle circle-${color}`;
+            
+            // 随机大小 (50px - 150px)
+            const size = Math.random() * 100 + 50;
+            circle.style.width = `${size}px`;
+            circle.style.height = `${size}px`;
+            
+            // 随机初始位置（确保在视口内）
+            const startX = Math.random() * (window.innerWidth - size) + size / 2;
+            const startY = Math.random() * (window.innerHeight - size) + size / 2;
+            circle.style.left = `${startX}px`;
+            circle.style.top = `${startY}px`;
+            
+            // 随机透明度
+            circle.style.opacity = Math.random() * 0.4 + 0.2;
+            
+            // 存储速度信息
+            circle.dataset.vx = (Math.random() - 0.5) * 4; // X方向速度
+            circle.dataset.vy = (Math.random() - 0.5) * 4; // Y方向速度
+            
+            document.body.appendChild(circle);
+            
+            // 开始动画
+            animateCircle(circle);
+        }
+        
+        // 动画化圆圈（带反弹效果）
+        function animateCircle(circle) {
+            const animate = () => {
+                // 获取当前位置和速度
+                const currentLeft = parseFloat(circle.style.left) || 0;
+                const currentTop = parseFloat(circle.style.top) || 0;
+                let vx = parseFloat(circle.dataset.vx) || 0;
+                let vy = parseFloat(circle.dataset.vy) || 0;
+                
+                // 获取圆圈尺寸
+                const circleWidth = parseFloat(circle.style.width) || 100;
+                const circleHeight = parseFloat(circle.style.height) || 100;
+                
+                // 计算新位置
+                let newLeft = currentLeft + vx;
+                let newTop = currentTop + vy;
+                
+                // 边界检查和反弹
+                if (newLeft <= circleWidth / 2) {
+                    newLeft = circleWidth / 2;
+                    vx = -vx * 0.8; // 反弹并损失一些能量
+                } else if (newLeft >= window.innerWidth - circleWidth / 2) {
+                    newLeft = window.innerWidth - circleWidth / 2;
+                    vx = -vx * 0.8;
+                }
+                
+                if (newTop <= circleHeight / 2) {
+                    newTop = circleHeight / 2;
+                    vy = -vy * 0.8;
+                } else if (newTop >= window.innerHeight - circleHeight / 2) {
+                    newTop = window.innerHeight - circleHeight / 2;
+                    vy = -vy * 0.8;
+                }
+                
+                // 添加一些随机性（模拟无规则运动）
+                if (Math.random() < 0.02) { // 2%的概率改变方向
+                    vx += (Math.random() - 0.5) * 2;
+                    vy += (Math.random() - 0.5) * 2;
+                }
+                
+                // 限制最大速度
+                const maxSpeed = 6;
+                if (vx > maxSpeed) vx = maxSpeed;
+                if (vx < -maxSpeed) vx = -maxSpeed;
+                if (vy > maxSpeed) vy = maxSpeed;
+                if (vy < -maxSpeed) vy = -maxSpeed;
+                
+                // 应用新位置和速度
+                circle.style.left = `${newLeft}px`;
+                circle.style.top = `${newTop}px`;
+                circle.dataset.vx = vx;
+                circle.dataset.vy = vy;
+                
+                // 随机旋转
+                const rotation = Math.random() * 2 - 1;
+                const currentRotation = circle.dataset.rotation ? parseFloat(circle.dataset.rotation) : 0;
+                const newRotation = currentRotation + rotation;
+                circle.dataset.rotation = newRotation;
+                circle.style.transform = `rotate(${newRotation}deg)`;
+                
+                // 继续动画
+                requestAnimationFrame(animate);
+            };
+            
+            // 开始动画循环
+            animate();
+        }
+        
         // 设置事件监听器
         function setupEventListeners() {
             // 分页按钮
             prevPageBtn.addEventListener('click', function() {
+                playSound('click');
                 if (currentPage > 1) {
                     currentPage--;
                     renderTable();
@@ -820,6 +1084,7 @@
             });
             
             nextPageBtn.addEventListener('click', function() {
+                playSound('click');
                 const totalPages = Math.ceil(registrations.length / itemsPerPage);
                 if (currentPage < totalPages) {
                     currentPage++;
@@ -830,6 +1095,7 @@
             
             // 报名按钮
             registerBtn.addEventListener('click', function() {
+                playSound('click');
                 // 设置默认登记时间为当前时间
                 const now = new Date();
                 const year = now.getFullYear();
@@ -845,8 +1111,17 @@
             
             // 取消报名
             cancelRegisterBtn.addEventListener('click', function() {
+                playSound('click');
                 registerModal.classList.add('hidden');
                 registerForm.reset();
+                showToast('已取消报名操作');
+            });
+            
+            // 确认报名按钮点击事件
+            submitRegisterBtn.addEventListener('click', function() {
+                playSound('click');
+                // 触发表单提交
+                registerForm.dispatchEvent(new Event('submit'));
             });
             
             // 报名表单提交
@@ -881,15 +1156,20 @@
                 
                 // 显示成功提示
                 showToast('报名成功！请等待审核。');
+                
+                // 播放音效
+                playSound('success');
             });
             
             // 管理员按钮
             adminBtn.addEventListener('click', function() {
+                playSound('click');
                 adminLoginModal.classList.remove('hidden');
             });
             
             // 取消管理员登录
             cancelAdminLoginBtn.addEventListener('click', function() {
+                playSound('click');
                 adminLoginModal.classList.add('hidden');
                 adminLoginForm.reset();
             });
@@ -911,23 +1191,34 @@
                     // 渲染管理员表格和关系图
                     renderAdminTable();
                     renderRelationshipGraph();
+                    
+                    // 播放音效
+                    playSound('success');
                 } else {
                     // 登录失败
                     showToast('账号或密码错误！', 'error');
+                    
+                    // 播放音效
+                    playSound('warning');
                 }
             });
             
             // 清除数据按钮
-            document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
+            document.getElementById('clearDataBtn').addEventListener('click', function() {
+                playSound('click');
+                clearAllData();
+            });
             
             // 退出管理员后台
             logoutBtn.addEventListener('click', function() {
+                playSound('click');
                 adminPanel.classList.add('hidden');
             });
             
             // 点击模态框背景关闭模态框
             registerModal.addEventListener('click', function(e) {
                 if (e.target === registerModal) {
+                    playSound('click');
                     registerModal.classList.add('hidden');
                     registerForm.reset();
                 }
@@ -935,8 +1226,80 @@
             
             adminLoginModal.addEventListener('click', function(e) {
                 if (e.target === adminLoginModal) {
+                    playSound('click');
                     adminLoginModal.classList.add('hidden');
                     adminLoginForm.reset();
+                }
+            });
+
+            // 编辑弹窗相关事件
+            document.getElementById('cancelEdit').addEventListener('click', function() {
+                playSound('click');
+                document.getElementById('editModal').classList.add('hidden');
+            });
+
+            document.getElementById('saveEdit').addEventListener('click', function() {
+                playSound('click');
+                
+                // 表单验证
+                const name = document.getElementById('editName').value;
+                const phone = document.getElementById('editPhone').value;
+                const shares = document.getElementById('editShares').value;
+                const registerTime = document.getElementById('editRegisterTime').value;
+                const address = document.getElementById('editAddress').value;
+                
+                if (!name || !phone || !shares || !registerTime || !address) {
+                    showToast('请填写所有必填项！', 'error');
+                    return;
+                }
+                
+                if (!/^[0-9]{11}$/.test(phone)) {
+                    showToast('请输入正确的手机号码！', 'error');
+                    return;
+                }
+                
+                const id = parseInt(document.getElementById('editId').value);
+                const index = registrations.findIndex(reg => reg.id === id);
+                
+                if (index !== -1) {
+                    // 获取转账方式
+                    const transferMethod = document.querySelector('input[name="editTransferMethod"]:checked').value;
+                    
+                    // 更新数据
+                    registrations[index] = {
+                        ...registrations[index],
+                        name: name,
+                        phone: phone,
+                        shares: parseInt(shares),
+                        registerTime: registerTime,
+                        transferMethod: transferMethod,
+                        address: address,
+                        referrer: document.getElementById('editReferrer').value
+                    };
+                    
+                    // 保存数据
+                    saveData();
+                    
+                    // 更新表格
+                    renderAdminTable();
+                    renderRelationshipGraph();
+                    renderTable();
+                    updatePagination();
+                    
+                    // 关闭弹窗
+                    document.getElementById('editModal').classList.add('hidden');
+                    
+                    // 显示成功提示
+                    showToast('信息更新成功！');
+                    playSound('success');
+                }
+            });
+
+            // 点击编辑弹窗背景关闭弹窗
+            document.getElementById('editModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    playSound('click');
+                    this.classList.add('hidden');
                 }
             });
         }
