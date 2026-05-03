@@ -98,60 +98,54 @@
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen relative">
-    <div class="container mx-auto px-4 py-8 relative z-10">
+    <div class="container mx-auto px-4 py-4 relative z-10">
         <!-- 标题区域 -->
-        <header class="text-center mb-6">
-            <h1 class="text-4xl font-bold text-primary mb-2">报名系统</h1>
-            <p class="text-xl text-gray-600">派生态生态招募股东报名</p>
+        <header class="text-center mb-4">
+            <h1 class="text-4xl font-bold text-primary mb-2">报名流程</h1>
+            <p class="text-xl text-gray-600">招募股东报名流程</p>
         </header>
 
-        <!-- 操作按钮区域 -->
-        <section class="mb-6 space-y-4">
-            <div class="text-center">
-                <button id="registerBtn" class="btn-primary text-xl px-12 py-4 w-full max-w-md">
-                    <i class="fa fa-user-plus mr-2"></i> 点我报名
-                </button>
-            </div>
-            <div class="text-center">
-                <button id="adminBtn" class="btn-outline text-lg px-8 py-3 w-full max-w-md">
-                    <i class="fa fa-lock mr-1"></i> 管理员后台管理
-                </button>
-            </div>
-        </section>
 
-        <!-- 数据表格区域 -->
-        <section class="bg-white rounded-lg shadow-card p-4 mb-8">
-            <div class="flex justify-between items-center mb-4 px-2">
-                <h2 class="text-lg font-semibold text-gray-800">报名数据</h2>
-                <p class="text-xs text-gray-500">数据会一直保留，除非管理员清除</p>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full divide-y divide-gray-200 text-xs">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-1/12">序号</th>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-2/12">姓名</th>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-2/12">股份</th>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-3/12">时间</th>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-2/12">审核状态</th>
-                            <th scope="col" class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-2/12">推荐人</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200" id="registrationTable">
-                        <!-- 表格数据将通过JavaScript动态生成 -->
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- 分页控件 -->
-            <div class="flex justify-between items-center mt-4 px-2">
-                <button id="prevPage" class="btn-sm flex items-center text-xs px-2 py-1">
-                    <i class="fa fa-chevron-left mr-1"></i> 上一页
-                </button>
-                <span id="pageInfo" class="text-gray-600 text-xs">第 1 页，共 1 页</span>
-                <button id="nextPage" class="btn-sm flex items-center text-xs px-2 py-1">
-                    下一页 <i class="fa fa-chevron-right ml-1"></i>
-                </button>
+
+        <!-- 报名流程步骤 -->
+        <section class="bg-white rounded-lg shadow-card p-4 mb-6">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4 text-center">报名流程步骤</h2>
+            <div class="space-y-4">
+                <!-- 步骤1 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">
+                        1
+                    </div>
+                    <div class="ml-3 flex-grow">
+                        <h3 class="text-base font-semibold text-gray-800 mb-1">报名入口</h3>
+                        <p class="text-sm text-gray-600">项目方邮箱或项目方官方报名群。</p>
+                    </div>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">
+                        2
+                    </div>
+                    <div class="ml-3 flex-grow">
+                        <h3 class="text-base font-semibold text-gray-800 mb-1">选择转账方式并确认股份</h3>
+                        <p class="text-sm text-gray-600">确认  1.入股姓名，  2.手机号，
+                          3.入股时间，4.入股方式（交易所，派钱包）截图
+                          5.股份数量，6.推荐人姓名。
+                          发送至官方邮箱或报名群即可。</p>
+                    </div>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">
+                        3
+                    </div>
+                    <div class="ml-3 flex-grow">
+                        <h3 class="text-base font-semibold text-gray-800 mb-1">等待审核并成为股东</h3>
+                        <p class="text-sm text-gray-600">提交申请后等待1-3个工作日审核，通过后正式成为股东。</p>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
@@ -241,7 +235,7 @@
 
     <!-- 管理员后台 -->
     <div id="adminPanel" class="fixed inset-0 bg-white z-50 hidden">
-        <div class="container mx-auto px-4 py-8 relative z-10">
+        <div class="container mx-auto px-4 py-4 relative z-10">
             <header class="flex justify-between items-center mb-8">
                 <h2 class="text-2xl font-bold text-primary">管理员后台</h2>
                 <div class="flex space-x-3">
@@ -355,143 +349,23 @@
     </div>
 
     <!-- 提示消息 -->
-    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm max-w-xs text-center">
         <span id="toastMessage"></span>
     </div>
 
     <script>
-        // 从localStorage加载数据，如果没有则使用默认数据
-        let registrations = JSON.parse(localStorage.getItem('paibRegistrations')) || [
-            { id: 1, name: '张三', phone: '13800138001', shares: 900, registerTime: '2025-07-21T10:30', transferMethod: 'mainnet', address: '北京市朝阳区', referrer: '', status: 'approved' },
-            { id: 2, name: '李四', phone: '13800138002', shares: 450, registerTime: '2025-07-21T11:15', transferMethod: 'exchange', address: '上海市浦东新区', referrer: '张三', status: 'approved' },
-            { id: 3, name: '王五', phone: '13800138003', shares: 300, registerTime: '2025-07-21T12:00', transferMethod: 'uid', address: '广州市天河区', referrer: '张三', status: 'pending' },
-            { id: 4, name: '赵六', phone: '13800138004', shares: 150, registerTime: '2025-07-21T13:45', transferMethod: 'mainnet', address: '深圳市南山区', referrer: '李四', status: 'pending' },
-            { id: 5, name: '钱七', phone: '13800138005', shares: 200, registerTime: '2025-07-21T14:30', transferMethod: 'exchange', address: '杭州市西湖区', referrer: '李四', status: 'rejected' },
-            { id: 6, name: '孙八', phone: '13800138006', shares: 100, registerTime: '2025-07-21T15:15', transferMethod: 'uid', address: '成都市锦江区', referrer: '王五', status: 'pending' },
-            { id: 7, name: '周九', phone: '13800138007', shares: 50, registerTime: '2025-07-21T16:00', transferMethod: 'mainnet', address: '武汉市江汉区', referrer: '王五', status: 'approved' },
-            { id: 8, name: '吴十', phone: '13800138008', shares: 250, registerTime: '2025-07-21T16:45', transferMethod: 'exchange', address: '西安市雁塔区', referrer: '赵六', status: 'pending' },
-            { id: 9, name: '郑十一', phone: '13800138009', shares: 350, registerTime: '2025-07-21T17:30', transferMethod: 'uid', address: '南京市玄武区', referrer: '赵六', status: 'approved' },
-            { id: 10, name: '王十二', phone: '13800138010', shares: 400, registerTime: '2025-07-21T18:15', transferMethod: 'mainnet', address: '重庆市渝中区', referrer: '钱七', status: 'pending' }
-        ];
 
-        // 保存数据到localStorage的函数
-        function saveData() {
-            localStorage.setItem('paibRegistrations', JSON.stringify(registrations));
-        }
-
-        // 分页设置
-        const itemsPerPage = 10;
-        let currentPage = 1;
 
         // DOM 元素
-        const registrationTable = document.getElementById('registrationTable');
-        const pageInfo = document.getElementById('pageInfo');
-        const prevPageBtn = document.getElementById('prevPage');
-        const nextPageBtn = document.getElementById('nextPage');
-        const registerBtn = document.getElementById('registerBtn');
-        const registerModal = document.getElementById('registerModal');
-        const registerForm = document.getElementById('registerForm');
-        const cancelRegisterBtn = document.getElementById('cancelRegister');
-        const submitRegisterBtn = document.getElementById('submitRegister');
-        const adminBtn = document.getElementById('adminBtn');
-        const adminLoginModal = document.getElementById('adminLoginModal');
-        const adminLoginForm = document.getElementById('adminLoginForm');
-        const cancelAdminLoginBtn = document.getElementById('cancelAdminLogin');
-        const adminPanel = document.getElementById('adminPanel');
-        const adminTable = document.getElementById('adminTable');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const relationshipGraph = document.getElementById('relationshipGraph');
         const toast = document.getElementById('toast');
         const toastMessage = document.getElementById('toastMessage');
 
         // 初始化页面
         document.addEventListener('DOMContentLoaded', function() {
-            renderTable();
-            updatePagination();
-            setupEventListeners();
             createFloatingCircles();
         });
 
-        // 渲染表格
-        function renderTable() {
-            registrationTable.innerHTML = '';
-            
-            const startIndex = (currentPage - 1) * itemsPerPage;
-            const endIndex = startIndex + itemsPerPage;
-            const paginatedRegistrations = registrations.slice(startIndex, endIndex);
-            
-            paginatedRegistrations.forEach(reg => {
-                const row = document.createElement('tr');
-                row.className = 'hover:bg-gray-50 transition-all-300';
-                
-                // 设置状态样式
-                let statusClass = '';
-                let statusText = '';
-                
-                switch(reg.status) {
-                    case 'approved':
-                        statusClass = 'status-approved';
-                        statusText = '已通过';
-                        break;
-                    case 'rejected':
-                        statusClass = 'status-rejected';
-                        statusText = '已拒绝';
-                        break;
-                    default:
-                        statusClass = 'status-pending';
-                        statusText = '待审核';
-                }
-                
-                // 格式化日期时间
-                const formattedDate = new Date(reg.registerTime).toLocaleString('zh-CN', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-                
-                // 格式化日期时间为更紧凑的形式
-                const compactDate = new Date(reg.registerTime).toLocaleDateString('zh-CN', {
-                    month: '2-digit',
-                    day: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-                
-                row.innerHTML = `
-                    <td class="table-cell">${reg.id}</td>
-                    <td class="table-cell font-medium">${reg.name}</td>
-                    <td class="table-cell">${reg.shares}派</td>
-                    <td class="table-cell">${compactDate}</td>
-                    <td class="table-cell"><span class="${statusClass}">${statusText}</span></td>
-                    <td class="table-cell">${reg.referrer || '-'}</td>
-                `;
-                
-                registrationTable.appendChild(row);
-            });
-        }
 
-        // 更新分页信息
-        function updatePagination() {
-            const totalPages = Math.ceil(registrations.length / itemsPerPage);
-            pageInfo.textContent = `第 ${currentPage} 页，共 ${totalPages} 页`;
-            
-            prevPageBtn.disabled = currentPage === 1;
-            nextPageBtn.disabled = currentPage === totalPages;
-            
-            if (prevPageBtn.disabled) {
-                prevPageBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            } else {
-                prevPageBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-            
-            if (nextPageBtn.disabled) {
-                nextPageBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            } else {
-                nextPageBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        }
 
         // 显示提示消息
         function showToast(message, type = 'success') {
@@ -1075,6 +949,12 @@
         function setupEventListeners() {
             // 分页按钮
             prevPageBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                    updatePagination();
+                }
+            });
                 playSound('click');
                 if (currentPage > 1) {
                     currentPage--;
